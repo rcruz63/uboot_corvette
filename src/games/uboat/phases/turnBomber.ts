@@ -3,7 +3,7 @@ import { hexNeighbor, turnDirection } from '../../../engine/hex';
 import type { GameState, Plane } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { isOnBoard } from '../core/isOnBoard';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { updatePlane } from '../core/updatePlane';
 import { chooseTurnSide } from '../enemy/chooseTurnSide';
 

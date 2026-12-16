@@ -2,8 +2,8 @@ import type { Dice } from '../../../engine';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { depthRank } from '../core/depthRank';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { setDetection } from '../core/setDetection';
 
 /**

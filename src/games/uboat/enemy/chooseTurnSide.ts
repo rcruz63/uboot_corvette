@@ -1,4 +1,4 @@
-import type { Dice } from '../../../engine';
+import { pickAtRandom, type Dice } from '../../../engine';
 import {
   hexEquals,
   relativeBearing,
@@ -6,7 +6,7 @@ import {
   type Hex,
 } from '../../../engine/hex';
 import type { GameState } from '../state.types';
-import { pickAtRandom } from '../core/pickAtRandom';
+import { RULES } from '../ruleRefs';
 import { decideTurn } from './decideTurn';
 
 export interface TurnChoice {
@@ -33,6 +33,7 @@ export function chooseTurnSide(
     dice,
     ['left', 'right'] as const,
     `${who} random turn`,
+    RULES.randomChoice,
   );
   return { state: pick.state, side: pick.choice };
 }

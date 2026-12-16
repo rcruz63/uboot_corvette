@@ -3,7 +3,7 @@ import { hexNeighbor, parseHexId, turnDirection } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { isHexBlocked } from '../core/isHexBlocked';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { updateShip } from '../core/updateShip';
 import { chooseTurnSide } from './chooseTurnSide';
 

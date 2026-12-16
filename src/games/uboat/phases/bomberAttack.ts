@@ -3,8 +3,8 @@ import { hexDistance } from '../../../engine/hex';
 import type { GameState, Plane } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { addHullDamage } from '../core/addHullDamage';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { damageUboat } from '../damage/damageUboat';
 
 function withoutPlane(state: GameState, plane: Plane): GameState {

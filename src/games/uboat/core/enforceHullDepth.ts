@@ -2,7 +2,7 @@ import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { depthFromRank, depthRank } from './depthRank';
 import { endGame } from './endGame';
-import { logEvent } from './logEvent';
+import { logEvent } from '../../../engine';
 import { maxRankForHull } from './maxRankForHull';
 import { shipAt } from './shipAt';
 

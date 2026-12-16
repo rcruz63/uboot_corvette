@@ -5,9 +5,9 @@ import { RULES } from '../ruleRefs';
 import { applyForcedDive } from '../core/applyForcedDive';
 import { endGame } from '../core/endGame';
 import { isHexBlocked } from '../core/isHexBlocked';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { removeShip } from '../core/removeShip';
-import { rollDice } from '../core/rollDice';
+import { rollDice } from '../../../engine';
 import { updateShip } from '../core/updateShip';
 
 function escape(state: GameState, ship: Ship): GameState {

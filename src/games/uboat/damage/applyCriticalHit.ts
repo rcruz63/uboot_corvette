@@ -3,8 +3,8 @@ import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { addHullDamage } from '../core/addHullDamage';
 import { endGame } from '../core/endGame';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { applyGeneralDamage } from './applyGeneralDamage';
 import { damageTubes } from './damageTubes';
 

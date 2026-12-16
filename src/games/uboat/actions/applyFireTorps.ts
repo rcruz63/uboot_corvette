@@ -3,7 +3,7 @@ import { oppositeDirection } from '../../../engine/hex';
 import type { GameState, TubeState } from '../state.types';
 import type { Action } from '../action.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { setDetection } from '../core/setDetection';
 import { shootTorpedo } from './shootTorpedo';
 import { spendAp } from './spendAp';

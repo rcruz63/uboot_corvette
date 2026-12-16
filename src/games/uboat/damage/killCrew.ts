@@ -1,8 +1,8 @@
 import { lookupRange, type Dice } from '../../../engine';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 
 /**
  * Tripulación KIA (p. 19): 1d6 elige tripulante. Ya muerto: nada. Con el Médico vivo (y el

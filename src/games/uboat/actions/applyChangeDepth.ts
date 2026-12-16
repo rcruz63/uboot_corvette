@@ -1,7 +1,7 @@
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { depthFromRank, depthRank } from '../core/depthRank';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { spendAp } from './spendAp';
 
 /** CHANGE DEPTH (p. 10): un nivel, una vez por turno. Subir cuesta 1 AP y bajar 2. */

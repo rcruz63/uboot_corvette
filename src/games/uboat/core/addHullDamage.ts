@@ -2,7 +2,7 @@ import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { endGame } from './endGame';
 import { enforceHullDepth } from './enforceHullDepth';
-import { logEvent } from './logEvent';
+import { logEvent } from '../../../engine';
 
 /** Suma marcas de casco (p. 16, 25). Con 4 el U-Boat se hunde; si no, sube a lo permitido. */
 export function addHullDamage(state: GameState, amount: number): GameState {

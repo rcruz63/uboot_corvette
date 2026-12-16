@@ -1,4 +1,4 @@
-import type { Dice } from '../../../engine';
+import { pickAtRandom, type Dice } from '../../../engine';
 import {
   ALL_DIRECTIONS,
   formatHexId,
@@ -10,8 +10,7 @@ import {
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { isOnBoard } from '../core/isOnBoard';
-import { logEvent } from '../core/logEvent';
-import { pickAtRandom } from '../core/pickAtRandom';
+import { logEvent } from '../../../engine';
 
 interface Ray {
   readonly direction: Direction;
@@ -43,7 +42,7 @@ export function placeBomber(state: GameState, dice: Dice): GameState {
   const tied = rays.filter((r) => r.length === longest);
   const pick =
     tied.length > 1
-      ? pickAtRandom(state, dice, tied, 'B24 entry line')
+      ? pickAtRandom(state, dice, tied, 'B24 entry line', RULES.randomChoice)
       : { state, choice: tied[0] as Ray };
   const plane = {
     id: `B${pick.state.nextPlaneNumber}`,

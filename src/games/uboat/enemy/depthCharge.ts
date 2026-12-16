@@ -2,8 +2,8 @@ import type { Dice } from '../../../engine';
 import { hexDistance } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { damageUboat } from '../damage/damageUboat';
 
 /**

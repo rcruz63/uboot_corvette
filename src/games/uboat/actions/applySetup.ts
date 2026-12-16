@@ -2,7 +2,7 @@ import type { Direction } from '../../../engine/hex';
 import type { Depth } from '../data/data.types';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 
 /** Preparación (p. 8): el jugador elige orientación y profundidad del U-Boat (salvo nota de misión). */
 export function applySetup(state: GameState, facing: Direction, depth: Depth): GameState {

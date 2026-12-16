@@ -3,7 +3,7 @@ import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { applyForcedDive } from '../core/applyForcedDive';
 import { isHexBlocked } from '../core/isHexBlocked';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { updateShip } from '../core/updateShip';
 
 /**

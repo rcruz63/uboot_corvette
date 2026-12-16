@@ -3,7 +3,7 @@ import { hexDistance } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { canSee } from '../core/canSee';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { setDetection } from '../core/setDetection';
 import { applyCriticalHit } from '../damage/applyCriticalHit';
 

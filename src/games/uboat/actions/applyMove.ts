@@ -3,7 +3,7 @@ import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { endGame } from '../core/endGame';
 import { isOnBoard } from '../core/isOnBoard';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { spendAp } from './spendAp';
 
 /**

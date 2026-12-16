@@ -1,8 +1,8 @@
 import type { Dice } from '../../../engine';
 import type { GameState, TubeState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 
 /**
  * Daña hasta `count` tubos (p. 19): un d6 por tubo; 1-5 daña ese tubo, 6, repetidos y ya

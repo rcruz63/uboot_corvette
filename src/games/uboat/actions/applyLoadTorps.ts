@@ -1,6 +1,6 @@
 import type { GameState, TubeState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { spendAp } from './spendAp';
 
 /** LOAD TORPS (p. 11-12): carga los tubos elegidos (2, o 1 si el Oficial de Armas murió). */

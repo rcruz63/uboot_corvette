@@ -1,7 +1,7 @@
 import { hexEquals, parseHexId } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 
 /**
  * Fin de la fase del U-Boat. Misiones especiales (p. 28, 38): el objetivo se cumple si al final

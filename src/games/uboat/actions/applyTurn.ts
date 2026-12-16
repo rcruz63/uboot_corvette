@@ -1,7 +1,7 @@
 import { turnDirection } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { spendAp } from './spendAp';
 
 /** TURN (p. 10): una arista (60º) a izquierda o derecha. */

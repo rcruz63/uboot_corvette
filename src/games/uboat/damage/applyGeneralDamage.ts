@@ -2,8 +2,8 @@ import { lookupRange, type Dice } from '../../../engine';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { addHullDamage } from '../core/addHullDamage';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { damageTubes } from './damageTubes';
 
 /** Daño general al U-Boat (p. 19): casco, flak, tubos, motor o cañón de cubierta. */

@@ -2,7 +2,7 @@ import { hexNeighbor } from '../../../engine/hex';
 import type { GameState, Plane } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { isOnBoard } from '../core/isOnBoard';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { updatePlane } from '../core/updatePlane';
 
 /** Avanza 2 hexes (cualquier hex, también tierra y barcos). Si sale del mapa se retira (p. 22). */

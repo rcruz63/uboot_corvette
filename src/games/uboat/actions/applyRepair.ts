@@ -1,7 +1,7 @@
 import type { GameState, TubeState } from '../state.types';
 import type { Action } from '../action.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { spendAp } from './spendAp';
 
 function repairedTubes(

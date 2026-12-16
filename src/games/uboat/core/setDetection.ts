@@ -1,7 +1,7 @@
 import type { RuleRef } from '../../../engine';
 import type { DetectionLevel, GameState } from '../state.types';
 import { endGame } from './endGame';
-import { logEvent } from './logEvent';
+import { logEvent } from '../../../engine';
 
 /**
  * Fija el nivel de detección (siempre entre 0 y 3, p. 8) y lo registra. La Misión 8 pierde al

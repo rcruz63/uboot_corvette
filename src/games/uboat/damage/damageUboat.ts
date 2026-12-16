@@ -2,8 +2,8 @@ import { lookupRange, type Dice } from '../../../engine';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { addHullDamage } from '../core/addHullDamage';
-import { logEvent } from '../core/logEvent';
-import { rollDice, type RollResult } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice, type RollResult } from '../../../engine';
 import { applyCriticalHit } from './applyCriticalHit';
 import { applyGeneralDamage } from './applyGeneralDamage';
 import { killCrew } from './killCrew';
@@ -14,7 +14,7 @@ function damageRoll(
   dice: Dice,
   source: string,
   given?: number,
-): RollResult {
+): RollResult<GameState> {
   const purpose = `U-Boat damage (${source})`;
   if (given === undefined) return rollDice(state, dice, 1, 6, purpose);
   return { state, values: [given], record: { sides: 6, values: [given], purpose } };

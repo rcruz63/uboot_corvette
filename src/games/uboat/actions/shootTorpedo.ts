@@ -2,8 +2,8 @@ import { lookupRange, type Dice } from '../../../engine';
 import { oppositeDirection, type Direction } from '../../../engine/hex';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { damageShip } from '../damage/damageShip';
 import { torpedoLine, type LineTarget } from './torpedoLine';
 

@@ -2,9 +2,9 @@ import { lookupRange, type Dice } from '../../../engine';
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { checkObjective } from '../core/checkObjective';
-import { logEvent } from '../core/logEvent';
+import { logEvent } from '../../../engine';
 import { removeShip } from '../core/removeShip';
-import { rollDice } from '../core/rollDice';
+import { rollDice } from '../../../engine';
 import { updateShip } from '../core/updateShip';
 
 /**

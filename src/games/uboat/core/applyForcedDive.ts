@@ -3,7 +3,7 @@ import { RULES } from '../ruleRefs';
 import { depthRank } from './depthRank';
 import { endGame } from './endGame';
 import { isShallowHex } from './isShallowHex';
-import { logEvent } from './logEvent';
+import { logEvent } from '../../../engine';
 import { maxRankForHull } from './maxRankForHull';
 import { setDetection } from './setDetection';
 

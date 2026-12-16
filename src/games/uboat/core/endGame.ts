@@ -1,6 +1,6 @@
 import type { GameState } from '../state.types';
 import { RULES } from '../ruleRefs';
-import { logEvent } from './logEvent';
+import { logEvent } from '../../../engine';
 
 /** Cierra la partida. Solo la primera causa cuenta: una vez terminada no se reescribe. */
 export function endGame(

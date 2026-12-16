@@ -3,8 +3,8 @@ import { hexDistance } from '../../../engine/hex';
 import type { GameState, Ship } from '../state.types';
 import { RULES } from '../ruleRefs';
 import { canSee } from '../core/canSee';
-import { logEvent } from '../core/logEvent';
-import { rollDice } from '../core/rollDice';
+import { logEvent } from '../../../engine';
+import { rollDice } from '../../../engine';
 import { setDetection } from '../core/setDetection';
 
 function numberNeeded(state: GameState): number {
