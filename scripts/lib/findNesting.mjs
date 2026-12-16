@@ -47,10 +47,8 @@ export function findNesting(text, fileName = 'file.ts') {
   const found = [];
   const report = (node, kind) => found.push({ line: lineOf(node, source), kind });
   function walk(node, ctx) {
-    if (ts.isIfStatement(node)) {
-      if (ctx.inIf) report(node, 'if dentro de if');
-      return visitIf(node, ctx, walk);
-    }
+    if (ts.isIfStatement(node) && ctx.inIf) report(node, 'if dentro de if');
+    if (ts.isIfStatement(node)) return visitIf(node, ctx, walk);
     if (IS_LOOP(node) && ctx.inLoop) report(node, 'bucle dentro de bucle');
     const isCb =
       (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) &&

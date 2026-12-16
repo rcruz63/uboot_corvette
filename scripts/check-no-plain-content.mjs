@@ -4,9 +4,13 @@ import { pathToFileURL } from 'node:url';
 
 const FORBIDDEN = [/^content-src\//, /^docs\/protected\//, /\.pdf$/i];
 
+function isForbidden(file) {
+  return FORBIDDEN.some((rule) => rule.test(file));
+}
+
 /** De una lista de rutas versionadas, devuelve las prohibidas. */
 export function findPlainContent(trackedFiles) {
-  return trackedFiles.filter((file) => FORBIDDEN.some((rule) => rule.test(file)));
+  return trackedFiles.filter(isForbidden);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

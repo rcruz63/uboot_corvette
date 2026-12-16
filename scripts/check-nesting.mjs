@@ -12,12 +12,12 @@ export function checkNesting(root) {
   return ['src', 'scripts']
     .flatMap((dir) => walkFiles(root, join(root, dir)))
     .filter((file) => CODE.includes(extname(file)))
-    .flatMap((file) =>
-      findNesting(readFileSync(file, 'utf8'), file).map((v) => ({
-        ...v,
-        file: relative(root, file),
-      })),
-    );
+    .flatMap((file) => nestingOf(root, file));
+}
+
+function nestingOf(root, file) {
+  const found = findNesting(readFileSync(file, 'utf8'), file);
+  return found.map((v) => ({ ...v, file: relative(root, file) }));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
