@@ -47,4 +47,10 @@ describe('check-no-plain-content', () => {
     ];
     expect(findPlainContent(files)).toEqual(files.slice(1));
   });
+
+  it('rechaza en content/ todo lo que no sea .enc', () => {
+    expect(
+      findPlainContent(['content/uboat.enc', 'content/uboat.md', 'content/x/a.json']),
+    ).toEqual(['content/uboat.md', 'content/x/a.json']);
+  });
 });

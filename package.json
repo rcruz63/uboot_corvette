@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "encrypt": "node scripts/encrypt-content.mjs",
     "typecheck": "tsc --noEmit",
     "scripts": "node scripts/check-file-length.mjs && node scripts/check-nesting.mjs && node scripts/check-no-plain-content.mjs",
     "check": "npm test && npm run lint && npm run format:check && npm run typecheck && npm run scripts"

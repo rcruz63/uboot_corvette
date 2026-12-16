@@ -4,6 +4,12 @@ Diario de decisiones. Reglas en `.kiro/steering/devlog.md`.
 
 ## Registro
 
+### 2026-12-16 - Fase 1 de la UI: cifrado del contenido y cargador
+
+**Qué pasó**: `scripts/encrypt-content.mjs` convierte `content-src/` (`.md` y `.json`) en tres paquetes cifrados: `content/uboat.enc`, `content/corvette.enc` y `content/common.enc`. AES-256-GCM, clave PBKDF2-SHA256 (600 000 vueltas), sal e IV aleatorios por archivo y cabecera versionada que va como dato autenticado. `src/auth` descifra con Web Crypto y valida con zod. Contraseña por `CONTENT_PASSPHRASE` o por terminal. `check-no-plain-content` ahora exige que `content/` solo tenga `.enc` y que empiecen por la marca `UBC1`. Modo local sin cifrar: solo con `npm run dev` y `VITE_DEV_CONTENT=1`.
+**Por qué importa**: el repo es público y los libros son de pago. Un login solo en el navegador no es seguridad de servidor; protege el texto, no el código.
+**Qué aprendimos**: contraseña errónea y archivo manipulado dan el mismo error (GCM no los distingue). Las iteraciones se acotan antes de derivar, para que una cabecera falsa no bloquee el navegador. Sin dependencias nuevas.
+
 ### 2026-12-16 - Motor de Lone Corvette (primera entrega)
 
 **Qué pasó**: en `src/games/corvette`: estado inmutable (corbeta, mercantes con PC, U-Boats DL1-3 con dañado/superficie, track DL0, Heinkel, humo), las 6 fases, acciones con coste de AP (MOVE, TURN, DEPTH CHARGE, cañón de 4" con su arco de 120°, DETECTION, REPAIR, AA, humo), embestida, U-Boats por tablas (DL3, DL1-2, torpedos con seguimiento de línea, DL0), Heinkel, sucesos, victoria y derrota por misión, `legalActions`, `applyAction`, `resolveAutomatic` y guardar/restaurar con zod. Antes, un refactor sin cambio de comportamiento: `rollDice`, `logEvent`, `pickAtRandom` e `idSet` pasaron de `games/uboat` a `src/engine` (las 76 pruebas de U-Boat siguen verdes). Tablas y las 10 misiones en `content-src/data/corvette/*.json` (no se sube). Pruebas: datos inventados en `tests/games/corvette`, datos reales y casos C01-C27 del vídeo (Misión 7, dados forzados) en `tests/real/corvette`.
