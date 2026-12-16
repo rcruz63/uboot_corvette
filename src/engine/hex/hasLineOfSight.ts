@@ -16,6 +16,7 @@ export function hasLineOfSight(
   to: Hex,
   isLand: (hex: Hex) => boolean,
 ): boolean {
+  // DUDA-MOTOR 8: la regla "más favorable" (p. 6-7) se aplica también a Rango 3, no solo a 2.
   if (hexDistance(from, to) <= 1) return true;
   const lines = [hexLine(from, to, 1), hexLine(from, to, -1)];
   return lines.some((line) => clearOfLand(line, isLand));

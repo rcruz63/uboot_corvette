@@ -19,6 +19,7 @@ function tryTarget(
   target: LineTarget,
 ): TorpedoShot {
   const { ship, range } = target;
+  // DUDA-MOTOR 7: "proa o popa" = el torpedo viaja paralelo a la orientación del barco (p. 12).
   const endOn = ship.facing === direction || ship.facing === oppositeDirection(direction);
   const rows = state.data.tables.torpedoHit[endOn ? 'endOn' : 'side'];
   const needed = lookupRange(rows, range);

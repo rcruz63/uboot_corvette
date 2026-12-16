@@ -4,6 +4,7 @@ import type { GameState, Ship, Submarine } from './state.types';
 import { RULES } from './ruleRefs';
 import { logEvent } from './core/logEvent';
 
+// DUDA-MOTOR 9: la orientación inicial de escoltas sale de los datos de la misión (letra en la base del hex).
 function initialShip(entry: MissionData['ships'][number]): Ship {
   return {
     id: entry.id,
