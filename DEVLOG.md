@@ -4,6 +4,12 @@ Diario de decisiones. Reglas en `.kiro/steering/devlog.md`.
 
 ## Registro
 
+### 2026-12-16 - Motor de Lone Corvette (primera entrega)
+
+**Qué pasó**: en `src/games/corvette`: estado inmutable (corbeta, mercantes con PC, U-Boats DL1-3 con dañado/superficie, track DL0, Heinkel, humo), las 6 fases, acciones con coste de AP (MOVE, TURN, DEPTH CHARGE, cañón de 4" con su arco de 120°, DETECTION, REPAIR, AA, humo), embestida, U-Boats por tablas (DL3, DL1-2, torpedos con seguimiento de línea, DL0), Heinkel, sucesos, victoria y derrota por misión, `legalActions`, `applyAction`, `resolveAutomatic` y guardar/restaurar con zod. Antes, un refactor sin cambio de comportamiento: `rollDice`, `logEvent`, `pickAtRandom` e `idSet` pasaron de `games/uboat` a `src/engine` (las 76 pruebas de U-Boat siguen verdes). Tablas y las 10 misiones en `content-src/data/corvette/*.json` (no se sube). Pruebas: datos inventados en `tests/games/corvette`, datos reales y casos C01-C27 del vídeo (Misión 7, dados forzados) en `tests/real/corvette`.
+**Por qué importa**: el motor de Corvette comparte dados, registro de eventos y hexes con U-Boat; la lógica es nuestra y los datos de pago no entran en git. Las propiedades (acción ilegal nunca ofrecida, misma semilla igual resultado, guardar y cargar, estado válido) pasan también en las 10 misiones reales.
+**Qué aprendimos**: la detección de la Fase 1 puede pedir una decisión al jugador a mitad de fase (varios candidatos), así que el motor guarda los dados pendientes en el estado (`detectionQueue`, `pending`). Dudas nuevas: `content-src/rules/dudas-motor-corvette.es.md` (DUDA-MOTOR-C 1-17). No cubierto: casos C14, C15, C22 y C23 del vídeo (dependen de posiciones no dadas), tripulantes KIA con datos reales, UI y catálogo de textos. Sin dependencias nuevas.
+
 ### 2026-12-16 - Motor de Lone U-Boat (primera entrega)
 
 **Qué pasó**: `src/engine/hex` (vecinos, distancia, rayos, línea de visión, rumbo), dados manuales con `DiceRequestError` y tipos de eventos en `src/engine`. En `src/games/uboat`: estado inmutable, fases 1-6, acciones con coste de AP, torpedos, cañón, escoltas, B24, sucesos, victoria y derrota, `legalActions`, `applyAction`, `resolveAutomatic`, guardar y restaurar con zod. Las tablas y las 10 misiones están en `content-src/data/uboat/*.json` (no se sube) y se validan al cargar. Pruebas con datos inventados en `tests/games` y con los reales en `tests/real` (se saltan sin `content-src`, p. ej. en CI).
