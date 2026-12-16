@@ -2,4 +2,5 @@ content-src/
 node_modules/
 dist/
 .env
+.DS_Store
 docs/protected/
