@@ -1,0 +1,432 @@
+/* Aspecto de "mesa de juego": papel, tinta y colores propios (nada copiado del libro). */
+:root {
+  --paper: #f4efe3;
+  --ink: #1d2733;
+  --muted: #5d6874;
+  --line: #c9bfa8;
+  --accent: #1f5f8b;
+  --danger: #a1262b;
+  --sea: #bcd7e6;
+  --shallow: #d9efe9;
+  --land: #c9c28f;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+.button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0.15rem;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.link {
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  padding: 0.1rem 0.3rem;
+}
+button.danger {
+  background: var(--danger);
+}
+:focus-visible {
+  outline: 3px solid #e59f00;
+  outline-offset: 2px;
+}
+input,
+select {
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+label {
+  display: block;
+  margin: 0.6rem 0 0.2rem;
+  font-weight: bold;
+}
+h1,
+h2,
+h3 {
+  margin: 0.4rem 0;
+}
+h2 {
+  font-size: 1.05rem;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.warn {
+  color: var(--danger);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.top {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  background: #263645;
+  color: #fff;
+}
+.top .who {
+  margin-left: auto;
+}
+.top button.link {
+  color: #cfe3f3;
+}
+main {
+  padding: 1rem;
+}
+.login,
+.new-game {
+  max-width: 34rem;
+  margin: 2rem auto;
+  background: #fff9ec;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.login input,
+.new-game input,
+.new-game select {
+  width: 100%;
+}
+.games {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.game-card {
+  background: #fff9ec;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+}
+.briefing {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+}
+.region {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Partida: mapa al centro, estado y registro a un lado, reglas siempre a la derecha. */
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.col > section,
+.rules-panel,
+.mission-box {
+  background: #fff9ec;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+}
+.rules-panel {
+  position: sticky;
+  top: 0.5rem;
+  max-height: calc(100vh - 1rem);
+  display: flex;
+  flex-direction: column;
+}
+.rules-panel input {
+  width: 100%;
+}
+.rules-body {
+  overflow: auto;
+  margin-top: 0.5rem;
+}
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rules-list li {
+  border-bottom: 1px solid var(--line);
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.banner:empty {
+  display: none;
+}
+.banner {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.banner.won {
+  background: #cfe8cc;
+}
+.banner.lost {
+  background: #f0cccc;
+}
+.action-group {
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--line);
+}
+.status-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  margin: 0;
+}
+.status-list dt {
+  font-weight: bold;
+}
+.status-list dd {
+  margin: 0;
+}
+.status-list dd.alert {
+  color: var(--danger);
+  font-weight: bold;
+}
+.dice-modes {
+  display: flex;
+  gap: 1rem;
+}
+.radio {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  font-weight: normal;
+}
+.dice-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fde9b8;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+.log-scroll {
+  max-height: 22rem;
+  overflow: auto;
+}
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.log-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: baseline;
+}
+.log-list .has-roll {
+  background: #fff3cf;
+}
+.log-list .seq {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.rule-ref {
+  font-size: 0.75rem;
+}
+
+/* Mapa SVG: mar, poco profundo y tierra con colores propios. */
+.map-wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem;
+}
+.map-svg {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  display: block;
+}
+.hex polygon {
+  stroke: #6a8da6;
+  stroke-width: 1;
+}
+.hex.sea polygon {
+  fill: var(--sea);
+}
+.hex.shallow polygon {
+  fill: var(--shallow);
+  stroke: #7fb3a6;
+}
+.hex.land polygon {
+  fill: var(--land);
+  stroke: #8a8456;
+}
+.hex-id {
+  font-size: 9px;
+  fill: #4a6578;
+  pointer-events: none;
+  font-family: sans-serif;
+}
+.hex-mark {
+  font-size: 14px;
+  font-weight: bold;
+  fill: #7a1d1d;
+}
+.exit {
+  fill: none;
+  stroke: #b3262b;
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+  pointer-events: none;
+}
+.route {
+  fill: none;
+  stroke: #2b3e50;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.token {
+  transition: transform 0.55s ease-in-out;
+}
+.token .rot {
+  transition: transform 0.4s ease-in-out;
+}
+.token .body {
+  stroke: #111;
+  stroke-width: 1.5;
+}
+.token.uboat .body {
+  fill: #3c4651;
+}
+.token.merchant .body {
+  fill: #b98d3f;
+}
+.token.corvette .body {
+  fill: #5b8a5a;
+}
+.token.destroyer .body {
+  fill: #7b6aa8;
+}
+.token.plane .body {
+  fill: #d9d9d9;
+}
+.token.damaged .body {
+  stroke: #c0392b;
+  stroke-width: 3;
+}
+.token .tag {
+  font-size: 9px;
+  font-weight: bold;
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 2.5px;
+  paint-order: stroke;
+  font-family: sans-serif;
+  pointer-events: none;
+}
+.boom-flash {
+  fill: #ffb21e;
+  animation: boom-flash 0.7s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.boom-ring {
+  fill: none;
+  stroke: #d6451b;
+  stroke-width: 4;
+  animation: boom-ring 0.8s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes boom-flash {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes boom-ring {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token,
+  .token .rot {
+    transition: none;
+  }
+  .boom-flash,
+  .boom-ring {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+@media (max-width: 1100px) {
+  .play {
+    grid-template-columns: 1fr;
+  }
+  .rules-panel {
+    position: static;
+    max-height: none;
+  }
+}

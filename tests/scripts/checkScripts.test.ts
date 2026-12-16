@@ -7,6 +7,8 @@ import { findLongFiles } from '../../scripts/check-file-length.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { checkNesting } from '../../scripts/check-nesting.mjs';
 // @ts-expect-error módulo .mjs sin tipos
+import { findPlainInDist } from '../../scripts/check-dist-clean.mjs';
+// @ts-expect-error módulo .mjs sin tipos
 import { findPlainContent } from '../../scripts/check-no-plain-content.mjs';
 
 let root = '';
@@ -52,5 +54,19 @@ describe('check-no-plain-content', () => {
     expect(
       findPlainContent(['content/uboat.enc', 'content/uboat.md', 'content/x/a.json']),
     ).toEqual(['content/uboat.md', 'content/x/a.json']);
+  });
+});
+
+describe('check-dist-clean', () => {
+  it('marca el modo local sin cifrar y los .md, y acepta .enc', () => {
+    mkdirSync(join(root, 'assets'));
+    writeFileSync(join(root, 'assets', 'ok.enc'), 'x');
+    writeFileSync(join(root, 'assets', 'app.js'), 'console.log(1)');
+    writeFileSync(join(root, 'assets', 'bad.js'), 'import("/content-src/a.md")');
+    writeFileSync(join(root, 'assets', 'regla.md'), '# x');
+    const found = (findPlainInDist(root) as string[])
+      .map((f) => f.slice(root.length + 1))
+      .sort();
+    expect(found).toEqual([join('assets', 'bad.js'), join('assets', 'regla.md')]);
   });
 });
