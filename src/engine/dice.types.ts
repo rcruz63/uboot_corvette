@@ -2,8 +2,11 @@
 
 /** Fuente de dados inyectada: el motor nunca decide una tirada por su cuenta. */
 export interface Dice {
-  /** Devuelve un entero entre 1 y `sides`, ambos incluidos. */
-  roll(sides: number): number;
+  /**
+   * Devuelve un entero entre 1 y `sides`, ambos incluidos. `purpose` dice para qué se
+   * tira ("necesito 1d6 para X"): los dados manuales lo usan para pedírselo al jugador.
+   */
+  roll(sides: number, purpose?: string): number;
 }
 
 /**
