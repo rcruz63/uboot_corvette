@@ -14,3 +14,4 @@ export { relativeBearing } from './relativeBearing';
 export { parseHexId } from './parseHexId';
 export { formatHexId } from './formatHexId';
 export { isInBoard } from './isInBoard';
+export { directionBetween } from './directionBetween';
