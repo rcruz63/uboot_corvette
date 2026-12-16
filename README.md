@@ -11,6 +11,15 @@ npm run dev      # servidor local
 npm run check    # pruebas, lint, formato, tipos y reglas del repo
 ```
 
+## Jugar
+
+```
+VITE_DEV_CONTENT=1 npm run dev -- --host 127.0.0.1   # contenido local sin cifrar (solo desarrollo)
+npm run encrypt && npm run build && npm run preview -- --host 127.0.0.1   # versión cifrada, pide contraseña
+```
+
+En la pantalla de entrada pon un nombre (separa tus partidas) y la contraseña del contenido.
+
 ## Contenido cifrado y login
 
 Los libros son de pago y el repo es público, así que el contenido (reglas en español,

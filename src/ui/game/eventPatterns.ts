@@ -1,4 +1,5 @@
 import { EVENT_PATTERNS_COMBAT } from './eventPatterns.combat';
+import { EVENT_PATTERNS_CORVETTE } from './eventPatterns.corvette';
 
 // Plantillas para traducir los resultados que escribe el motor (en inglés). `$1`, `$2`... son los
 // grupos de la expresión. Se amplía al encontrar frases nuevas; lo que no coincide se ve sin traducir.
@@ -88,6 +89,7 @@ const ENDS: readonly EventPattern[] = [
 ];
 
 export const EVENT_PATTERNS: readonly EventPattern[] = [
+  ...EVENT_PATTERNS_CORVETTE,
   ...MOVEMENT,
   ...EVENT_PATTERNS_COMBAT,
   ...ENDS,

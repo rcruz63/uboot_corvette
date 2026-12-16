@@ -29,6 +29,8 @@ export interface Token {
 export interface MapView {
   readonly cols: number;
   readonly rows: number;
+  /** Hexes que existen (mapas no rectangulares, como los de Corvette). Sin esto, cols x rows. */
+  readonly hexes?: readonly string[];
   readonly land: readonly string[];
   readonly shallow: readonly string[];
   readonly anchor: string | null;

@@ -1,7 +1,9 @@
 import type { ContentFiles } from '../../auth/content.types';
+import { loadCorvetteData } from './corvette/loadCorvetteData';
+import { restoreCorvetteSession } from './corvette/restoreCorvetteSession';
 import type { GameId, GameSession } from './GameSession.types';
-import { restoreUboatSession } from './uboat/restoreUboatSession';
 import { loadUboatData } from './loadUboatData';
+import { restoreUboatSession } from './uboat/restoreUboatSession';
 
 /** Reanuda una partida guardada (el estado se valida con zod dentro del motor). */
 export function restoreSession(
@@ -12,5 +14,5 @@ export function restoreSession(
 ): GameSession {
   if (game === 'uboat')
     return restoreUboatSession(stateJson, loadUboatData(files, missionId));
-  throw new Error(`Juego sin pantalla todavía: ${game}`);
+  return restoreCorvetteSession(stateJson, loadCorvetteData(files, missionId));
 }

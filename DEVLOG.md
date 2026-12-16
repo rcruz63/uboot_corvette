@@ -4,6 +4,12 @@ Diario de decisiones. Reglas en `.kiro/steering/devlog.md`.
 
 ## Registro
 
+### 2026-12-16 - Pantalla de Lone Corvette (fase 4)
+
+**Qué pasó**: Corvette reutiliza mapa, registro, dados, panel de reglas, partidas guardadas y barra de acciones a través del contrato `GameSession` (`src/ui/game/corvette`: acciones, mapa por columnas no rectangular, estado, plantillas de traducción). Probada con Playwright en las dos versiones (dev y build cifrado) hasta fin de partida.
+**Por qué importa**: solo cambian mapa, acciones y estado; el resto es común.
+**Qué aprendimos**: jugada solo de principio a fin con acciones simples, no con una partida larga pensada. Faltan plantillas para algunas frases raras (se ven en inglés, sin inventar) y revisar el mapa de Corvette contra el libro (la rejilla sale de `columns`).
+
 ### 2026-12-16 - UI de Lone U-Boat jugable (fases 2 y 3)
 
 **Qué pasó**: app en TypeScript puro con Vite, sin framework (la UI solo pinta y envía acciones; un `h()` de 15 líneas basta). Login, lista de partidas (nueva, continuar, borrar, exportar, importar; IndexedDB validada con zod en `src/storage`), nueva partida con la descripción de la misión, y partida con mapa SVG propio (hex flat-top A-I, mar, poco profundo, tierra, ancla, salida, rutas, fichas que se deslizan y explosión simple, todo desactivado con `prefers-reduced-motion`), acciones de `legalActions`, estado, dados automáticos o manuales (el `DiceRequestError` abre el campo «introduce 1d6 para…» y repite la operación; se puede cambiar de modo en cualquier momento), registro de tiradas con enlace a la regla y panel de reglas con búsqueda. Contrato `GameSession` para que Corvette reutilice todo. Textos en `src/ui/i18n`; los resultados del motor (inglés) se traducen con plantillas en `eventPatterns*`. Dependencia nueva: `happy-dom` (solo pruebas, para la prueba de humo con DOM).

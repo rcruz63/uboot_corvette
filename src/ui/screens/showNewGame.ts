@@ -15,7 +15,7 @@ import type { AppContext } from './AppContext.types';
 import { pageShell } from './pageShell';
 
 // Juegos con pantalla de partida disponible.
-const GAMES: readonly GameId[] = ['uboat'];
+const GAMES: readonly GameId[] = ['uboat', 'corvette'];
 
 async function start(
   ctx: AppContext,

@@ -97,3 +97,15 @@ describe('translateResult', () => {
     expect(translateResult('C1 escort dice (2/5)')).toBe('Dados de la escolta C1');
   });
 });
+
+describe('translateResult de Corvette', () => {
+  it('traduce frases y motivos de tirada del motor de Corvette', () => {
+    expect(translateResult('Corvette moves to E5')).toBe('La corbeta avanza al hex E5');
+    expect(translateResult('U2 torpedoes at CORVETTE')).toBe(
+      'Torpedos de U2 contra CORVETTE',
+    );
+    expect(translateResult('The Corvette was sunk (damage roll 2)')).toBe(
+      'Hunden tu corbeta',
+    );
+  });
+});

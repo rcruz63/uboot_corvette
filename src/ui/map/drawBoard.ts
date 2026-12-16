@@ -48,7 +48,7 @@ export function drawBoard(map: MapView): SVGElement {
   return s(
     'g',
     { class: 'board' },
-    ...allHexIds(map.cols, map.rows).map((id) => drawHex(id, map)),
+    ...(map.hexes ?? allHexIds(map.cols, map.rows)).map((id) => drawHex(id, map)),
     drawExit(map),
     ...map.routes.map(drawRoute),
   );
